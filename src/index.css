@@ -1,0 +1,127 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  margin: auto;
+  width: 50vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+}
+
+.service-form,
+.search-form {
+  font-size: 18px;
+  width: 100%;
+  background-color: #fff;
+  height: 40px;
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.service-name-input,
+.service-price-input {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid darkgrey;
+  font-size: 14px;
+  width: 45%;
+  height: 100%;
+  outline: none;
+  padding-left: 10px;
+}
+
+.submit-btn,
+.cancel-btn {
+  width: 10%;
+  background-color: lightgrey;
+  border: 1px black solid;
+  cursor: pointer;
+  font-size: 14px;
+  background-image: linear-gradient(lightgrey 0%, grey 100%);
+}
+
+.search-input {
+  font-size: 14px;
+  padding-left: 10px;
+  height: 100%;
+}
+
+.clear-search {
+  border: 1px black solid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  width: 4%;
+
+  background-image: linear-gradient(lightgrey 0%, grey 100%);
+}
+.search-stats,
+.no-services {
+  margin: 0px;
+}
+
+.service-table {
+  color: black;
+  width: 100%;
+  border: none;
+  overflow: hidden;
+  background-color: white;
+}
+
+.edit-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  color: #666;
+  border: 1px black solid;
+  background-image: linear-gradient(lightgrey 0%, grey 100%);
+}
+
+.delete-btn {
+  width: 30px;
+  height: 30px;
+  color: black;
+  cursor: pointer;
+  border: 1px black solid;
+  background-image: linear-gradient(lightgrey 0%, grey 100%);
+}
+
+.service-item {
+  height: 40px;
+  display: flex;
+
+  align-items: center;
+  width: 100%;
+}
+.service-list {
+  list-style-type: disc;
+  margin-top: 30px;
+  padding: 0;
+}
+.service-item span {
+  display: flex;
+  margin-right: 10px;
+  font-size: 18px;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-name,
+.error-price {
+  margin-left: 8px;
+}

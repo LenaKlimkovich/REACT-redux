@@ -11,7 +11,7 @@ export const selectFilteredServices = createSelector(
       return services;
     }
     return services.filter((service) =>
-      service.name.toLowerCase().includes(searchTerm.toLowerCase()),
+      service.name.toLowerCase().includes(searchTerm.toLowerCase()) || service.price === Number(searchTerm),
     );
   },
 );

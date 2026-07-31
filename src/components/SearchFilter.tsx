@@ -1,14 +1,31 @@
 import { useDispatch, useSelector } from "react-redux";
-import { useRef } from "react";
+import { useRef, useState, useEffect} from "react";
 import { RootState } from "../store/reducer";
 import { setSearchTerm, clearSearch } from "../store/actions";
+import { FilterStats } from "./FilterStats";
 
 export const SearchFilter = () => {
   const searchTerm = useSelector((state: RootState) => state.filter.searchTerm);
   const dispatch = useDispatch();
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const [searchValue, setSearchValue] = useState(searchTerm);
+
+   useEffect(() => {
+    setSearchValue(searchTerm);
+  }, [searchTerm]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      dispatch(setSearchTerm(searchValue));
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [searchValue, dispatch]);
+
   const handleChange = (e) => {
-    dispatch(setSearchTerm(e.target.value));
+setSearchValue(e.target.value)
+
   };
 
   const handleSubmit = (e) => {
@@ -22,7 +39,7 @@ export const SearchFilter = () => {
   };
 
   return (
-    <form className="search-form" onSubmit={handleSubmit}>
+    <> <form className="search-form" onSubmit={handleSubmit}>
       <input
         className="search-input"
         ref={inputRef}
@@ -36,5 +53,8 @@ export const SearchFilter = () => {
         ✕
       </button>
     </form>
+    {searchTerm && <FilterStats />}
+    </>
+   
   );
 };

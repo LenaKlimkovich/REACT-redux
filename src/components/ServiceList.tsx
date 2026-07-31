@@ -6,6 +6,7 @@ import { selectFilteredServices } from "../store/selectors";
 export const ServiceList = () => {
   const filteredServices = useSelector(selectFilteredServices);
   const editingId = useSelector((state: RootState) => state.form.editingId);
+  const items = useSelector((state: RootState) => state.services.items);
   const dispatch = useDispatch();
 
   const handleDelete = (id: string) => {
@@ -19,7 +20,7 @@ export const ServiceList = () => {
     dispatch(startEditing(service));
   };
 
-  if (filteredServices.length === 0) {
+  if (filteredServices.length === 0 && items.length > 0) {
     return <p className="no-services">Услуги не найдены</p>;
   }
 
